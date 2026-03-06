@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Control Panel</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #232526, #414345);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 800px;
+            margin: auto;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin: 15px 0;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .students { background: #36b9cc; }
+        .create { background: #1cc88a; }
+        .add { background: #f6c23e; color: black; }
+        .view { background: #4e73df; }
+        .logout { background: #e74a3b; }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🛠 Admin Control Panel</h2>
+
+    <a href="/view-students">
+        <button class="btn students">👥 View Students</button>
+    </a>
+
+    <a href="/create-exam">
+        <button class="btn create">📝 Create Exam</button>
+    </a>
+
+    <a href="/add-question">
+        <button class="btn add">➕ Add Question</button>
+    </a>
+
+    <a href="/view-question-paper">
+        <button class="btn view">📄 View Question Paper</button>
+    </a>
+
+    <a href="/logout">
+        <button class="btn logout">🚪 Logout</button>
+    </a>
+
+</div>
+
+</body>
+</html>

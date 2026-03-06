@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Question Paper</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #1d2671, #c33764);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 900px;
+            margin: auto;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-box {
+            background: #f8f9fc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .delete-btn {
+            background: #e74a3b;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            float: right;
+        }
+
+        .delete-btn:hover {
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            background: #4e73df;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📄 Question Paper</h2>
+
+    <div th:if="${#lists.isEmpty(questions)}">
+        <h3>No Questions Added Yet</h3>
+    </div>
+
+    <div th:each="q : ${questions}" class="question-box">
+
+        <form th:action="@{'/delete-question/' + ${q.id}}" method="post">
+            <button type="submit" class="delete-btn">Delete</button>
+        </form>
+
+        <p><b th:text="${q.questionText}"></b></p>
+        <p>A: <span th:text="${q.optionA}"></span></p>
+        <p>B: <span th:text="${q.optionB}"></span></p>
+        <p>C: <span th:text="${q.optionC}"></span></p>
+        <p>D: <span th:text="${q.optionD}"></span></p>
+        <p><b>Correct Answer:</b> <span th:text="${q.correctAnswer}"></span></p>
+
+    </div>
+
+    <a href="/admin-dashboard">
+        <button class="back-btn">Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

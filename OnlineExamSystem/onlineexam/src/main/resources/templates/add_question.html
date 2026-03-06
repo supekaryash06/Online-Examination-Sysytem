@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Question</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 700px;
+            margin: auto;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-group {
+            text-align: center;
+        }
+
+        .save-btn {
+            background: #4e73df;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .new-btn {
+            background: #1cc88a;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover,
+        .new-btn:hover {
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            background: #e74a3b;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back-container {
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>➕ Add Question</h2>
+
+    <form action="/save-question" method="post">
+
+        <label>Select Exam</label>
+        <select name="exam.id" required>
+            <option value="">-- Select Exam --</option>
+            <option th:each="e : ${exams}"
+                    th:value="${e.id}"
+                    th:text="${e.title}">
+            </option>
+        </select>
+
+        <label>Question</label>
+        <input type="text" name="questionText" placeholder="Enter Question" required>
+
+        <label>Option A</label>
+        <input type="text" name="optionA" required>
+
+        <label>Option B</label>
+        <input type="text" name="optionB" required>
+
+        <label>Option C</label>
+        <input type="text" name="optionC" required>
+
+        <label>Option D</label>
+        <input type="text" name="optionD" required>
+
+        <label>Correct Answer (A/B/C/D)</label>
+        <input type="text" name="correctAnswer" required>
+
+        <div class="btn-group">
+            <button type="submit" class="save-btn">
+                Save Question
+            </button>
+
+            <button type="submit" formaction="/save-and-new" class="new-btn">
+                Save & Add New
+            </button>
+        </div>
+
+    </form>
+
+    <div class="back-container">
+        <a href="/admin-dashboard">
+            <button class="back-btn">Back to Dashboard</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Exams</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 700px;
+            margin: auto;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .exam {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fc;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4e73df;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📘 Available Exams</h2>
+
+    <div th:each="exam : ${exams}" class="exam">
+        <div>
+            <b th:text="${exam.title}"></b>
+            (Duration:
+            <span th:text="${exam.duration}"></span> mins)
+        </div>
+
+        <a th:href="@{'/attempt-exam/' + ${exam.id}}">
+            <button>Start Exam</button>
+        </a>
+    </div>
+
+    <br>
+    <a href="/student-dashboard">
+        <button>Back</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            width: 600px;
+            margin: auto;
+            text-align: center;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        .score {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 25px 0;
+            color: #4e73df;
+        }
+
+        .pass { color: #1cc88a; font-weight: bold; }
+        .fail { color: #e74a3b; font-weight: bold; }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #4e73df;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🎉 Exam Result</h2>
+
+    <!-- SAFE CHECK -->
+    <div th:if="${score != null and total != null}">
+        <div class="score">
+            Your Score:
+            <span th:text="${score}"></span> /
+            <span th:text="${total}"></span>
+        </div>
+
+        <div th:if="${score >= (total * 0.5)}" class="pass">
+            ✅ Congratulations! You Passed!
+        </div>
+
+        <div th:if="${score < (total * 0.5)}" class="fail">
+            ❌ Better Luck Next Time!
+        </div>
+    </div>
+
+    <div th:if="${score == null}">
+        <p>No exam attempted yet.</p>
+    </div>
+
+    <br><br>
+
+    <a href="/student-dashboard">
+        <button class="btn">Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

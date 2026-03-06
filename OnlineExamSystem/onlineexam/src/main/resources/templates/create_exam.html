@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Exam</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 600px;
+            margin: auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Exam</h2>
+
+    <form action="/save-exam" method="post">
+        <label>Exam Title</label>
+        <input type="text" name="title" required>
+
+        <label>Duration (Minutes)</label>
+        <input type="number" name="duration" required>
+
+        <button type="submit">Create Exam</button>
+    </form>
+</div>
+
+</body>
+</html>

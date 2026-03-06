@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Exams</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 700px;
+            margin: auto;
+        }
+
+        .exam-box {
+            background: #f8f9fc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #1cc88a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📚 Available Exams</h2>
+
+    <div th:each="exam : ${exams}" class="exam-box">
+        <h3 th:text="${exam.title}"></h3>
+
+        <a th:href="@{'/start-exam/' + ${exam.id}}">
+            <button>Start Exam</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

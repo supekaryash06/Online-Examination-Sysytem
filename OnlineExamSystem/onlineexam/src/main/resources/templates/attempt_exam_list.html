@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Exam</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 700px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .exam-card {
+            background: #f8f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #4e73df;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #2e59d9;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📘 Select Exam To Attempt</h2>
+
+    <div th:if="${#lists.isEmpty(exams)}">
+        <p>No Exams Available</p>
+    </div>
+
+    <div th:each="exam : ${exams}" class="exam-card">
+        <span th:text="${exam.title}"></span>
+
+        <a th:href="@{'/attempt-exam/' + ${exam.id}}">
+            <button class="btn">Start Exam</button>
+        </a>
+    </div>
+
+    <a href="/student-dashboard" class="back">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

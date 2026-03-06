@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Exams</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            width: 450px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #0072ff;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #005edb;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📚 Available Exams</h2>
+
+<div th:each="e : ${exams}" class="card">
+    <h3 th:text="${e.title}"></h3>
+    <p><b>Duration:</b> <span th:text="${e.duration}"></span> Minutes</p>
+
+    <a th:href="@{'/attempt-exam/' + ${e.id}}">
+        <button>Attempt Exam</button>
+    </a>
+</div>
+
+</body>
+</html>

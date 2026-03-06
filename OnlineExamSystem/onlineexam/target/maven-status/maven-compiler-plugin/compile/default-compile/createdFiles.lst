@@ -1,0 +1,10 @@
+com\onlineexam\OnlineexamApplication.class
+com\onlineexam\Result.class
+com\onlineexam\QuestionRepository.class
+com\onlineexam\Exam.class
+com\onlineexam\Question.class
+com\onlineexam\ExamRepository.class
+com\onlineexam\ResultRepository.class
+com\onlineexam\StudentController.class
+com\onlineexam\Student.class
+com\onlineexam\StudentRepository.class

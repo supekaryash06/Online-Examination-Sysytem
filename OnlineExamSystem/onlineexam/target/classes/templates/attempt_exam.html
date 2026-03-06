@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Attempt Exam</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 900px;
+            margin: auto;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exam-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .timer {
+            font-size: 18px;
+            font-weight: bold;
+            color: red;
+        }
+
+        hr {
+            margin: 20px 0;
+        }
+
+        .question-card {
+            background: #f8f9fc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .question-card p {
+            margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            padding: 12px 30px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="exam-title" th:text="${exam.title}"></div>
+        <div class="timer">
+            Time Left: <span id="countdown"></span>
+        </div>
+    </div>
+
+    <hr>
+
+    <form id="examForm" th:action="@{'/submit-exam/' + ${exam.id}}" method="post">
+
+        <div th:if="${#lists.isEmpty(questions)}">
+            <h3>No Questions Available For This Exam</h3>
+        </div>
+
+        <div th:each="q : ${questions}" class="question-card">
+
+            <p><b th:text="${q.questionText}"></b></p>
+
+            <input type="radio" th:name="${'q_' + q.id}" value="A">
+            <span th:text="${q.optionA}"></span><br>
+
+            <input type="radio" th:name="${'q_' + q.id}" value="B">
+            <span th:text="${q.optionB}"></span><br>
+
+            <input type="radio" th:name="${'q_' + q.id}" value="C">
+            <span th:text="${q.optionC}"></span><br>
+
+            <input type="radio" th:name="${'q_' + q.id}" value="D">
+            <span th:text="${q.optionD}"></span><br>
+
+        </div>
+
+        <div style="text-align:center;">
+            <button type="submit" class="submit-btn">Submit Exam</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    var duration = [[${exam.duration}]];
+    var timeLeft = duration * 60;
+
+    var countdown = document.getElementById("countdown");
+
+    var timer = setInterval(function() {
+
+        var minutes = Math.floor(timeLeft / 60);
+        var seconds = timeLeft % 60;
+
+        countdown.innerHTML = minutes + "m " + seconds + "s";
+
+        timeLeft--;
+
+        if (timeLeft < 0) {
+            clearInterval(timer);
+            alert("Time is up! Exam auto submitted.");
+            document.getElementById("examForm").submit();
+        }
+
+    }, 1000);
+
+    /*]]>*/
+</script>
+
+</body>
+</html>

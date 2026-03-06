@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .card {
+            background: white;
+            width: 420px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+        button {
+            width: 80%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .admin-btn { background-color: #ff5722; }
+        .student-btn { background-color: #4CAF50; }
+        .logout-btn { background-color: #dc3545; }
+
+        button:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Welcome, <span th:text="${name}"></span></h2>
+
+    <!-- STUDENT OPTIONS -->
+    <div th:if="${session.role == 'STUDENT'}">
+        <a href="/exams">
+            <button class="student-btn">Attempt Exam</button>
+        </a>
+    </div>
+
+    <!-- ADMIN OPTIONS -->
+    <div th:if="${session.role == 'ADMIN'}">
+        <a href="/create-exam">
+            <button class="admin-btn">Create Exam</button>
+        </a>
+
+        <a href="/add-question">
+            <button class="admin-btn">Add Question</button>
+        </a>
+
+        <a href="/students">
+            <button class="admin-btn">View Students</button>
+        </a>
+    </div>
+
+    <a href="/logout">
+        <button class="logout-btn">Logout</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            width: 600px;
+            margin: auto;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin: 18px 0;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .exam { background: linear-gradient(to right, #1cc88a, #17a673); }
+        .result { background: linear-gradient(to right, #4e73df, #224abe); }
+        .logout { background: linear-gradient(to right, #e74a3b, #c0392b); }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>👨‍🎓 Student Dashboard</h2>
+
+    <!-- FIXED LINK -->
+    <a href="/attempt-exam-list">
+        <button class="btn exam">Attempt Exam</button>
+    </a>
+
+    <a href="/view-result">
+        <button class="btn result">View Result</button>
+    </a>
+
+    <a href="/">
+        <button class="btn logout">Logout</button>
+    </a>
+</div>
+
+</body>
+</html>
